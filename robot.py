@@ -11,8 +11,9 @@ import wpilib
 import wpilib_drivers
 import telemetry
 import tunables
-
-from wpilib import SmartDashboard, 
+import phoenix6 as phoenix
+from phoenix6 import *
+from wpilib import SmartDashboard 
 
 class MyRobot(wpilib.TimedRobot):
     def __init__(self):
@@ -21,16 +22,10 @@ class MyRobot(wpilib.TimedRobot):
         should be used for any initialization code.
         """
         super().__init__()
-        self.left_drive = wpilib_drivers.PWMSparkMax(0)
-        self.right_drive = wpilib_drivers.PWMSparkMax(1)
-        self.robot_drive = wpilib.DifferentialDrive(self.left_drive, self.right_drive)
+        """ generic set up stuff """
         self.controller = wpilib.Gamepad(0)
         self.timer = wpilib.Timer()
 
-        # We need to invert one side of the drivetrain so that positive voltages
-        # result in both sides moving forward. Depending on how your robot's
-        # gearbox is constructed, you might have to invert the left side instead.
-        self.right_drive.set_inverted(True)
 
     @override
     def autonomous_init(self):
@@ -41,12 +36,6 @@ class MyRobot(wpilib.TimedRobot):
     def autonomous_periodic(self):
         """This function is called periodically during autonomous."""
 
-        # Drive for two seconds
-        if self.timer.get() < 2.0:
-            # Drive forwards half velocity, make sure to turn input squaring off
-            self.robot_drive.arcade_drive(0.5, 0, square_inputs=False)
-        else:
-            self.robot_drive.arcade_drive(0, 0)  # Stop robot
 
     @override
     def teleop_init(self):
@@ -55,9 +44,7 @@ class MyRobot(wpilib.TimedRobot):
     @override
     def teleop_periodic(self):
         """This function is called periodically during teleoperated mode."""
-        self.robot_drive.arcade_drive(
-            -self.controller.get_left_y(), -self.controller.get_right_x()
-        )
+     
 
     @override
     def utility_init(self):
