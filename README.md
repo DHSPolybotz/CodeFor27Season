@@ -5,3 +5,9 @@ If you have any questions please email DHSProgrammingteam@gmail.com we would be 
 
   **About the robot:**
 The robot uses 4 swerves with Kraken x60 motors inside of them
+
+
+
+ **AI disclosure**
+ The team utilizes both Llama and qwen through web portals.
+ No code is written 100% by AI. AI is utilized for debugging and autofill on vscode.
